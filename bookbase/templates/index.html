@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bookbase Editor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <header>
+      <h1>Bookbase</h1>
+      <p>Hyperlink-based book editor</p>
+    </header>
+
+    <nav class="tabs">
+      <button id="tab-contents" class="tab active">Contents</button>
+      <button id="tab-chapter" class="tab" disabled>Chapter</button>
+      <button id="new-chapter-button" class="action">New chapter (Ctrl/Cmd+N)</button>
+    </nav>
+
+    <main>
+      <section id="contents-view" class="view active">
+        <table id="contents-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Tags</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section id="chapter-view" class="view">
+        <div class="chapter-controls">
+          <button id="back-btn">Back</button>
+          <button id="forward-btn">Forward</button>
+          <span id="active-chapter-label"></span>
+        </div>
+        <div class="split">
+          <div class="panel">
+            <h2>Editor</h2>
+            <div id="editor-shell">
+              <pre id="editor-highlight"></pre>
+              <textarea id="editor" spellcheck="false"></textarea>
+            </div>
+          </div>
+          <div class="panel">
+            <h2>Render</h2>
+            <div id="render"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="meta-modal" class="modal hidden">
+      <div class="modal-content">
+        <h3 id="meta-modal-title">New chapter</h3>
+        <label>ID</label>
+        <input id="meta-id" type="text" disabled />
+        <label>Name</label>
+        <input id="meta-name" type="text" />
+        <label>Tags</label>
+        <div id="tag-box">
+          <div id="tag-chips"></div>
+          <input id="tag-input" type="text" placeholder="Type tag and press Enter" />
+        </div>
+        <div id="tag-suggestions" class="suggestions hidden"></div>
+        <div class="modal-actions">
+          <button id="meta-cancel">Cancel</button>
+          <button id="meta-save">Create</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="link-modal" class="modal hidden">
+      <div class="modal-content">
+        <h3>Create chapter reference</h3>
+        <input id="link-query" type="text" placeholder="Search chapter" />
+        <div id="link-suggestions" class="suggestions"></div>
+        <div class="modal-actions">
+          <button id="link-cancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
